@@ -39,6 +39,7 @@ src/Report.gs          aggregation + report builder
 src/Email.gs           weekly KPI email
 src/Triggers.gs        idempotent weekly trigger setup
 apply-guide.md         15-minute setup guide with troubleshooting
+requirements.txt       Python dependency for the data generator
 ```
 
 ## Data
@@ -48,7 +49,7 @@ apply-guide.md         15-minute setup guide with troubleshooting
 ```bash
 python -m venv .venv
 .venv/Scripts/activate        # Windows (use source .venv/bin/activate on macOS/Linux)
-pip install pandas
+pip install -r requirements.txt
 python src/generate_data.py
 ```
 

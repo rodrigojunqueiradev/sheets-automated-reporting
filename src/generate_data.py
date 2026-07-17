@@ -67,7 +67,7 @@ def main() -> None:
     df = pd.DataFrame(rows).sort_values("date").reset_index(drop=True)
     out = Path("data")
     out.mkdir(exist_ok=True)
-    df.to_csv(out / "sales_data.csv", index=False)
+    df.to_csv(out / "sales_data.csv", index=False, lineterminator="\n")
 
     monthly = df.assign(month=df["date"].str[:7]).groupby("month")["revenue"].sum().round(0)
     print(f"Wrote data/sales_data.csv: {len(df)} rows, {df['date'].min()} to {df['date'].max()}")
