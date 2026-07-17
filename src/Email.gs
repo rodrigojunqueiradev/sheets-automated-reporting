@@ -1,9 +1,10 @@
 /**
  * Email.gs - weekly KPI summary sent to whoever owns the trigger.
  *
- * The recipient is always Session.getActiveUser().getEmail(): no address
- * is ever hard-coded, so the same code works for any account that
- * authorizes it.
+ * The recipient is Session.getEffectiveUser().getEmail() (the account that
+ * owns the trigger), falling back to Session.getActiveUser().getEmail() for
+ * manual runs: no address is ever hard-coded, so the same code works for
+ * any account that authorizes it.
  */
 
 /**
@@ -12,7 +13,7 @@
  */
 function sendWeeklySummary() {
   const data = aggregateRawData();
-  const recipient = Session.getActiveUser().getEmail();
+  const recipient = Session.getEffectiveUser().getEmail() || Session.getActiveUser().getEmail();
   if (!recipient) {
     throw new Error('Could not resolve the active user email. Run this from the script editor once to authorize.');
   }

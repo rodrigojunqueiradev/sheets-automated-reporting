@@ -17,7 +17,7 @@ A Google Apps Script bound to the spreadsheet that does the whole cycle: aggrega
 1. **Raw data lands in one tab.** The `RawData` tab holds the plain sales lines (date, product, category, region, units, revenue); nothing else is edited by hand.
 2. **One aggregation function, two consumers.** `aggregateRawData()` computes totals, monthly series, and category breakdowns as pure data; both the report builder and the email use it, so the numbers always match.
 3. **The report rebuilds from scratch.** `refreshReport()` clears and repaints the `Report` tab: KPI cards, a category x month table with a heatmap, and a column chart, all created by script, so a refresh can never leave stale leftovers.
-4. **The summary sends itself.** `setupTriggers()` schedules `sendWeeklySummary()` for Monday 8am (removing duplicates first), and the email goes to `Session.getActiveUser().getEmail()`: no address hard-coded anywhere.
+4. **The summary sends itself.** `setupTriggers()` schedules `sendWeeklySummary()` for Monday 8am (removing duplicates first), and the email goes to `Session.getEffectiveUser().getEmail()` (the trigger owner): no address hard-coded anywhere.
 
 ## Stack
 
