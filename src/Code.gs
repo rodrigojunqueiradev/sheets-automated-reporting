@@ -14,7 +14,7 @@
 const CONFIG = {
   RAW_SHEET: 'RawData',       // tab holding the imported sales_data.csv
   REPORT_SHEET: 'Report',     // tab (re)built by refreshReport()
-  TIMEZONE: Session.getScriptTimeZone(),
+  TIMEZONE: SpreadsheetApp.getActive().getSpreadsheetTimeZone(),
 
   // Palette
   INK: '#1F2A44',

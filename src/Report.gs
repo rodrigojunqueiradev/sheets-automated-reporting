@@ -45,6 +45,9 @@ function aggregateRawData() {
   });
 
   const months = Object.keys(monthlyRevenue).sort();
+  if (months.length === 0) {
+    throw new Error('No valid rows found in "' + CONFIG.RAW_SHEET + '". Import data/sales_data.csv into it first.');
+  }
   const categories = Object.keys(byCategoryMonth).sort();
   const bestMonth = months.reduce(function (best, m) {
     return monthlyRevenue[m] > (monthlyRevenue[best] || 0) ? m : best;
